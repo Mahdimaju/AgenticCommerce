@@ -56,6 +56,11 @@ test("runNaturalSearch returns up to 3 distinct winners and zero em dashes", asy
   assert.ok(result.thingsToWatch.length >= 1);
 });
 
+test("runNaturalSearch returns 0 winners for out-of-niche query even with price cap", async () => {
+  const result = await runNaturalSearch("kamera dslr di bawah 50rb");
+  assert.equal(result.winners.length, 0);
+});
+
 test("validateMarketplaceUrl blocks SSRF vectors and permits whitelisted marketplaces", () => {
   assert.equal(validateMarketplaceUrl("https://shopee.co.id/product/123").ok, true);
   assert.equal(validateMarketplaceUrl("https://www.tokopedia.com/official/item").ok, true);

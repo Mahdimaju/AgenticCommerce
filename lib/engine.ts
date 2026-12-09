@@ -277,6 +277,38 @@ function productHasExcludedIngredient(product: Product, excluded: string): boole
   return false;
 }
 
+const STOPWORDS = new Set([
+  "di",
+  "dan",
+  "yang",
+  "untuk",
+  "dengan",
+  "tanpa",
+  "bebas",
+  "bawah",
+  "maks",
+  "maksimal",
+  "budget",
+  "harga",
+  "cari",
+  "produk",
+  "toko",
+  "official",
+  "filter",
+  "khusus",
+  "lebih",
+  "besar",
+  "murah",
+  "hemat",
+  "rb",
+  "ribu",
+  "jt",
+  "juta",
+  "jutaan",
+  "rp",
+  "under",
+]);
+
 export function retrieveCandidates(
   criteria: ParsedCriteria,
   products: Product[] = getLocalProducts()
@@ -284,7 +316,7 @@ export function retrieveCandidates(
   const queryTokens = criteria.semanticQuery
     .toLowerCase()
     .split(/[^a-z0-9]+/)
-    .filter((token) => token.length >= 2);
+    .filter((token) => token.length >= 2 && !/^\d+$/.test(token) && !STOPWORDS.has(token));
 
   const filtered = products.filter((product) => {
     if (criteria.category && product.category !== criteria.category) return false;
@@ -298,7 +330,7 @@ export function retrieveCandidates(
     return true;
   });
 
-  const scored: ScoredCandidate[] = filtered.map((product) => {
+  const scored: Array<ScoredCandidate & { tokenHits: number }> = filtered.map((product) => {
     const searchable = [
       product.name,
       product.brand,
@@ -313,6 +345,7 @@ export function retrieveCandidates(
     let score = 0;
     let matchedCount = 0;
     let totalChecks = 0;
+    let tokenHits = 0;
 
     if (criteria.category) {
       totalChecks += 1;
@@ -343,7 +376,8 @@ export function retrieveCandidates(
 
     for (const token of queryTokens) {
       if (searchable.includes(token)) {
-        score += 4;
+        tokenHits += 1;
+        score += 5;
       }
     }
 
@@ -358,16 +392,24 @@ export function retrieveCandidates(
       score,
       matchedCount,
       totalChecks: Math.max(1, totalChecks),
+      tokenHits,
     };
   });
 
-  // If no category and no filters matched any query token, return empty instead of unrelated products
-  const meaningful =
-    criteria.category || criteria.maxPrice !== null || criteria.marketplace
-      ? scored
-      : scored.filter((item) => item.score > item.product.reviewSummary.rating * 2 + 3);
+  // When no known category matched, require at least one real keyword hit so unrelated products never match by price alone
+  const meaningful = criteria.category
+    ? scored
+    : scored.filter((item) => item.tokenHits > 0);
 
-  return meaningful.sort((a, b) => b.score - a.score).slice(0, 6);
+  return meaningful
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map((item) => ({
+      product: item.product,
+      score: item.score,
+      matchedCount: item.matchedCount,
+      totalChecks: item.totalChecks,
+    }));
 }
 
 function buildComparisonRows(winners: WinnerProduct[]): ComparisonRow[] {
