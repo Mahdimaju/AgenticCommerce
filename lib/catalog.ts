@@ -1,4 +1,4 @@
-import type { Marketplace, Product } from "./types";
+import type { Marketplace, Product } from "./types.ts";
 
 export const MARKETPLACE_LABEL: Record<Marketplace, string> = {
   shopee: "Shopee",
