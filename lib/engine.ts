@@ -336,11 +336,10 @@ export function retrieveCandidates(
       }
     }
 
-    for (const ex of criteria.exclude) {
-      totalChecks += 1;
-      matchedCount += 1;
-      score += 10;
-    }
+    const excludeCount = criteria.exclude.length;
+    totalChecks += excludeCount;
+    matchedCount += excludeCount;
+    score += excludeCount * 10;
 
     for (const token of queryTokens) {
       if (searchable.includes(token)) {

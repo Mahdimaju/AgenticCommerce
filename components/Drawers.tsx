@@ -195,7 +195,7 @@ export function TransparencyDialog({ open, onClose }: TransparencyDialogProps) {
           <div>
             <h3 className="font-display font-bold text-[#0F172A]">Penyimpanan Data</h3>
             <p className="mt-1">
-              Riwayat pencarian disimpan secara lokal di browser milikmu (`localStorage`) dan bisa
+              Riwayat pencarian disimpan secara lokal di penyimpanan browser milikmu dan bisa
               dihapus kapan saja dari panel Riwayat. BelanjaAI tidak meminta data kartu pembayaran
               atau login marketplace.
             </p>
