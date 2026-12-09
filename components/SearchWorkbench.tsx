@@ -151,7 +151,7 @@ export function SearchWorkbench({
           tabIndex={mode === "natural_search" ? 0 : -1}
           onKeyDown={handleTabKeyDown}
           onClick={() => onModeChange("natural_search")}
-          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-semibold transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
             mode === "natural_search"
               ? "bg-[#FFFFFF] text-[#0F172A] shadow-xs"
               : "text-[#334155] hover:text-[#0F172A]"
@@ -170,7 +170,7 @@ export function SearchWorkbench({
           tabIndex={mode === "link_compare" ? 0 : -1}
           onKeyDown={handleTabKeyDown}
           onClick={() => onModeChange("link_compare")}
-          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-semibold transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
             mode === "link_compare"
               ? "bg-[#FFFFFF] text-[#0F172A] shadow-xs"
               : "text-[#334155] hover:text-[#0F172A]"

@@ -378,7 +378,7 @@ export function PinnedPipelineShowcase({ onTryExample }: PinnedPipelineShowcaseP
           </div>
 
           {/* Right-hand scrollable editorial chapters that drive the pinned parallax stage */}
-          <div className="space-y-6 lg:col-span-6 lg:space-y-24 lg:py-8">
+          <div className="space-y-6 lg:col-span-6 lg:space-y-28 lg:py-10">
             {PIPELINE_STAGES.map((stage, idx) => {
               const isCurrent = idx === activeStep;
               return (
@@ -387,7 +387,7 @@ export function PinnedPipelineShowcase({ onTryExample }: PinnedPipelineShowcaseP
                   ref={(el) => {
                     stepRefs.current[idx] = el;
                   }}
-                  className={`rounded-xl border p-6 transition-colors lg:min-h-[300px] lg:p-8 ${
+                  className={`rounded-xl border p-6 transition-colors lg:min-h-[360px] lg:p-8 ${
                     isCurrent
                       ? "border-[#0F766E] bg-[#F0FDFA]/50"
                       : "border-[#E2E8F0] bg-[#FFFFFF]"

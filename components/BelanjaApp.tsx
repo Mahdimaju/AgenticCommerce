@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { validateMarketplaceUrl } from "@/lib/security";
 import type { ComparisonResult, ParsedCriteria, SearchHistoryItem } from "@/lib/types";
 import { ComparisonResults } from "./ComparisonResults";
 import { HistoryDrawer, TransparencyDialog } from "./Drawers";
@@ -208,6 +209,15 @@ export function BelanjaApp() {
           "Masukkan minimal 2 tautan produk dari Shopee, Tokopedia, TikTok Shop, atau Blibli."
         );
         return;
+      }
+
+      for (let i = 0; i < cleaned.length; i += 1) {
+        const check = validateMarketplaceUrl(cleaned[i]);
+        if (!check.ok) {
+          setInvalidUrlIndex(i);
+          setValidationError(`Tautan #${i + 1}: ${check.reason}`);
+          return;
+        }
       }
 
       lastRequestRef.current = {
